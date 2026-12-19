@@ -1,0 +1,26 @@
+import pytest
+
+from shop.cart import Cart
+
+
+def test_empty_cart_total_is_zero():
+    assert Cart().total() == 0
+
+
+def test_total_with_several_items():
+    cart = Cart()
+    cart.add("book", 12.50, 2)
+    cart.add("pen", 1.20)
+    assert cart.total() == 26.20
+
+
+def test_adding_same_item_accumulates_quantity():
+    cart = Cart()
+    cart.add("pen", 1.20)
+    cart.add("pen", 1.20, 3)
+    assert cart.items["pen"] == (1.20, 4)
+
+
+def test_negative_price_is_rejected():
+    with pytest.raises(ValueError):
+        Cart().add("book", -5)
