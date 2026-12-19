@@ -1,0 +1,32 @@
+name: Explore runner
+
+on: [push]
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Context information
+        run: |
+          echo "Triggered by: ${{ github.actor }}"
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Runner OS: ${{ runner.os }}"
+
+      - name: Content of the working directory BEFORE checkout
+        run: |
+          pwd
+          ls -la
+
+      - name: Check out repository code
+        uses: actions/checkout@v6
+
+      - name: Content of the working directory AFTER checkout
+        run: ls -la
+
+      - name: Pre-installed tools
+        run: |
+          uname -a
+          python3 --version
+          git --version
