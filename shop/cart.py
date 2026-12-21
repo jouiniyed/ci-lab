@@ -11,7 +11,7 @@ class Cart:
         if quantity <= 0:
             raise ValueError("quantity must be at least 1")
         _, current = self.items.get(name, (unit_price, 0))
-        self.items[name] = (unit_price, quantity)
+        self.items[name] = (unit_price, current + quantity)
 
     def remove(self, name):
         del self.items[name]
