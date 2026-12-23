@@ -1,5 +1,3 @@
-import os 
-
 """A minimal shopping cart used to practice CI."""
 
 
