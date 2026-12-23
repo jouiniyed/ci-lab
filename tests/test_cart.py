@@ -46,3 +46,10 @@ def test_total_with_discount_rejects_invalid_percent(percent):
     cart.add("book", 20)
     with pytest.raises(ValueError):
         cart.total_with_discount(percent)
+
+
+def test_discount_intentionally_fails():
+    # Deliberately wrong expectation to see a failing CI check on the PR.
+    cart = Cart()
+    cart.add("book", 20)
+    assert cart.total_with_discount(10) == 20
