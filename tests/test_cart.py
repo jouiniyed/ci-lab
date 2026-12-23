@@ -24,3 +24,25 @@ def test_adding_same_item_accumulates_quantity():
 def test_negative_price_is_rejected():
     with pytest.raises(ValueError):
         Cart().add("book", -5)
+
+
+def test_total_with_discount_applies_percentage():
+    cart = Cart()
+    cart.add("book", 12.50, 2)
+    cart.add("pen", 1.20)
+    assert cart.total_with_discount(10) == 23.58
+
+
+def test_total_with_discount_bounds():
+    cart = Cart()
+    cart.add("book", 20)
+    assert cart.total_with_discount(0) == 20
+    assert cart.total_with_discount(100) == 0
+
+
+@pytest.mark.parametrize("percent", [-1, 100.5, 150])
+def test_total_with_discount_rejects_invalid_percent(percent):
+    cart = Cart()
+    cart.add("book", 20)
+    with pytest.raises(ValueError):
+        cart.total_with_discount(percent)

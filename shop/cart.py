@@ -18,3 +18,8 @@ class Cart:
 
     def total(self):
         return round(sum(p * q for p, q in self.items.values()), 2)
+
+    def total_with_discount(self, percent):
+        if not 0 <= percent <= 100:
+            raise ValueError("percent must be between 0 and 100")
+        return round(self.total() * (1 - percent / 100), 2)
