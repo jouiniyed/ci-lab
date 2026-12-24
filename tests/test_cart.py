@@ -46,3 +46,5 @@ def test_total_with_discount_rejects_invalid_percent(percent):
     cart.add("book", 20)
     with pytest.raises(ValueError):
         cart.total_with_discount(percent)
+
+
