@@ -46,3 +46,12 @@ def test_total_with_discount_rejects_invalid_percent(percent):
     cart.add("book", 20)
     with pytest.raises(ValueError):
         cart.total_with_discount(percent)
+
+
+def test_remove_intentionally_fails():
+    # Deliberately wrong expectation to check that a failing CI blocks the merge.
+    cart = Cart()
+    cart.add("book", 12.50)
+    cart.add("pen", 1.20)
+    cart.remove("pen")
+    assert cart.total() == 13.70
