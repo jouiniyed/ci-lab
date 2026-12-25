@@ -18,8 +18,8 @@ class Cart:
 
     def total(self):
         return round(sum(p * q for p, q in self.items.values()), 2)
-    
-    def total_with_discount(percent): 
+
+    def total_with_discount(self, percent):
         total = self.total()
         discount_amount = total * (percent / 100)
         return round(total - discount_amount, 2)
