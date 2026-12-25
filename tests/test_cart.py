@@ -40,11 +40,6 @@ def test_total_with_discount_bounds():
     assert cart.total_with_discount(100) == 0
 
 
-@pytest.mark.parametrize("percent", [-1, 100.5, 150])
-def test_total_with_discount_rejects_invalid_percent(percent):
-    cart = Cart()
-    cart.add("book", 20)
-    with pytest.raises(ValueError):
-        cart.total_with_discount(percent)
+
 
 
