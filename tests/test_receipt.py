@@ -1,5 +1,5 @@
-from shop import cart
-from shop import receipt_header
+from shop.cart import Cart
+from shop.receipt import receipt_header
 
 
 def test_receipt_header_of_empty_cart():
